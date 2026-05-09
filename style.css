@@ -1,91 +1,143 @@
-body{
+*{
   margin:0;
-  padding:20px;
-  font-family:Arial;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
   background:#0f172a;
   color:white;
+  min-height:100vh;
+  padding:20px;
 }
 
 .container{
-  max-width:700px;
+  width:100%;
+  max-width:900px;
   margin:auto;
 }
 
 h1{
   text-align:center;
   margin-bottom:20px;
+  font-size:40px;
 }
 
 .top-box{
   background:#1e293b;
   padding:20px;
-  border-radius:15px;
-  margin-bottom:20px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
 }
 
 input{
   width:100%;
-  padding:14px;
-  margin-top:10px;
+  padding:15px;
+  margin-top:15px;
   border:none;
-  border-radius:10px;
+  border-radius:12px;
   font-size:16px;
-  box-sizing:border-box;
+  outline:none;
+  background:#334155;
+  color:white;
+}
+
+input::placeholder{
+  color:#cbd5e1;
 }
 
 button{
   width:100%;
-  padding:14px;
+  padding:15px;
   margin-top:15px;
-  background:#22c55e;
   border:none;
-  border-radius:10px;
+  border-radius:12px;
+  background:#22c55e;
   color:white;
-  font-size:16px;
+  font-size:17px;
   cursor:pointer;
   transition:0.3s;
+  font-weight:bold;
 }
 
 button:hover{
   transform:scale(1.02);
 }
 
-#leaderboard{
+.round-box{
+  background:#1e293b;
   margin-top:20px;
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+#scoreInputs{
+  margin-top:20px;
+}
+
+.player-input-box{
+  background:#1e293b;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.player-input-box label{
+  display:block;
+  margin-bottom:10px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+#leaderboard{
+  margin-top:25px;
 }
 
 .player-card{
   background:#1e293b;
+  border-radius:18px;
   padding:20px;
-  border-radius:15px;
   margin-bottom:15px;
   transition:0.3s;
+  border:2px solid transparent;
+}
+
+.player-card:hover{
+  transform:translateY(-3px);
 }
 
 .player-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
 }
 
 .player-name{
-  font-size:22px;
+  font-size:24px;
   font-weight:bold;
+  word-break:break-word;
 }
 
 .total-score{
-  font-size:28px;
+  font-size:32px;
   font-weight:bold;
   color:#22c55e;
 }
 
 .status{
-  margin-top:10px;
-  font-size:15px;
+  margin-top:15px;
+  font-size:16px;
 }
 
 .remaining{
+  margin-top:8px;
   color:#facc15;
+  font-size:15px;
 }
 
 .eliminated{
@@ -100,10 +152,10 @@ button:hover{
 
 .message-box{
   margin-top:20px;
-  padding:15px;
-  border-radius:12px;
+  padding:18px;
+  border-radius:15px;
   text-align:center;
-  font-size:18px;
+  font-size:20px;
   font-weight:bold;
 }
 
@@ -115,11 +167,130 @@ button:hover{
   background:#14532d;
 }
 
-.round-box{
+.stats-box{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.stat-card{
   background:#1e293b;
-  padding:15px;
-  border-radius:12px;
-  margin-bottom:20px;
+  padding:20px;
+  border-radius:15px;
   text-align:center;
-  font-size:20px;
+}
+
+.stat-title{
+  font-size:14px;
+  color:#cbd5e1;
+}
+
+.stat-value{
+  margin-top:10px;
+  font-size:28px;
+  font-weight:bold;
+}
+
+/* TABLET */
+
+@media(max-width:768px){
+
+  h1{
+    font-size:32px;
+  }
+
+  .player-name{
+    font-size:20px;
+  }
+
+  .total-score{
+    font-size:26px;
+  }
+
+  .stats-box{
+    grid-template-columns:1fr;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+  body{
+    padding:10px;
+  }
+
+  h1{
+    font-size:26px;
+  }
+
+  .top-box{
+    padding:15px;
+  }
+
+  input{
+    padding:13px;
+    font-size:15px;
+  }
+
+  button{
+    padding:13px;
+    font-size:15px;
+  }
+
+  .round-box{
+    font-size:18px;
+  }
+
+  .player-card{
+    padding:15px;
+  }
+
+  .player-top{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .player-name{
+    font-size:20px;
+  }
+
+  .total-score{
+    font-size:28px;
+  }
+
+  .message-box{
+    font-size:16px;
+    padding:15px;
+  }
+
+  .stat-value{
+    font-size:22px;
+  }
+}
+
+/* BIG SCREENS */
+
+@media(min-width:1400px){
+
+  .container{
+    max-width:1100px;
+  }
+
+  h1{
+    font-size:52px;
+  }
+
+  .player-card{
+    padding:25px;
+  }
+
+  .player-name{
+    font-size:28px;
+  }
+
+  .total-score{
+    font-size:38px;
+  }
 }

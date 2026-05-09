@@ -2,6 +2,7 @@ let players = [];
 let totals = {};
 let eliminated = [];
 let round = 1;
+let gameId = Date.now();
 const API_URL =
     "https://script.google.com/macros/s/AKfycbyItkPt5ZJgl6eOzzDqwSVQszWB-qWEUOEb_EiSZA3bGYLwVbpV6NHsp_7CH4x79kWs/exec";
 function createPlayers() {
@@ -10,7 +11,11 @@ function createPlayers() {
         Number(
             document.getElementById("playerCount").value
         );
-
+    players = [];
+    totals = {};
+    eliminated = [];
+    round = 1;
+    gameId = Date.now();
     for (let i = 0; i < count; i++) {
 
         const name =
@@ -35,12 +40,22 @@ function createInputs() {
         if (!eliminated.includes(player)) {
 
             html += `
-        <input
-          type="number"
-          id="${player}"
-          placeholder="${player} Score"
-        >
-      `;
+
+<div class="player-input-box">
+
+  <label>
+    🎮 ${player}
+  </label>
+
+  <input
+    type="number"
+    id="${player}"
+    placeholder="Enter Score"
+  >
+
+</div>
+
+`;
         }
     });
 
@@ -65,7 +80,12 @@ function submitRound() {
                 Number(
                     document.getElementById(player).value
                 );
+            if (isNaN(score) || score < 0) {
 
+                alert("Please enter valid score");
+
+                return;
+            }
             totals[player] += score;
             let status = "Playing";
 
@@ -167,6 +187,8 @@ function updateLeaderboard() {
 
     document.getElementById("leaderboard")
         .innerHTML = html;
+
+    updateStats();
 }
 
 function showEliminationMessage(players) {
@@ -231,7 +253,7 @@ function saveToSheet(
 
         body: JSON.stringify({
 
-            gameId: Date.now(),
+            gameId: gameId,
 
             player: player,
 
@@ -258,4 +280,22 @@ function saveToSheet(
 
         });
 
+}
+function updateStats() {
+
+    document.getElementById(
+        "activePlayers"
+    ).innerText =
+
+        players.length - eliminated.length;
+
+    document.getElementById(
+        "eliminatedPlayers"
+    ).innerText =
+
+        eliminated.length;
+
+    document.getElementById(
+        "currentRound"
+    ).innerText = round;
 }
