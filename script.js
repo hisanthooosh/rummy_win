@@ -29,6 +29,7 @@ function createPlayers() {
     createInputs();
 
     updateLeaderboard();
+    saveGame();
 }
 
 function createInputs() {
@@ -123,6 +124,7 @@ function submitRound() {
     updateLeaderboard();
 
     createInputs();
+    saveGame();
 
     checkWinner();
 }
@@ -298,4 +300,80 @@ function updateStats() {
     document.getElementById(
         "currentRound"
     ).innerText = round;
+}
+
+function saveGame(){
+
+  const gameData = {
+
+    players: players,
+
+    totals: totals,
+
+    eliminated: eliminated,
+
+    round: round,
+
+    target:
+      document.getElementById(
+        "targetScore"
+      ).value
+
+  };
+
+  localStorage.setItem(
+
+    "rummyGame",
+
+    JSON.stringify(gameData)
+
+  );
+}
+
+function loadGame(){
+
+  const savedGame =
+
+    localStorage.getItem(
+      "rummyGame"
+    );
+
+  if(savedGame){
+
+    const data =
+      JSON.parse(savedGame);
+
+    players = data.players;
+
+    totals = data.totals;
+
+    eliminated = data.eliminated;
+
+    round = data.round;
+
+    document.getElementById(
+      "targetScore"
+    ).value = data.target;
+
+    document.getElementById(
+      "roundNumber"
+    ).innerText = round;
+
+    createInputs();
+
+    updateLeaderboard();
+
+    updateStats();
+  }
+}
+
+loadGame();
+
+function resetGame(){
+
+  localStorage.removeItem(
+    "rummyGame"
+  );
+
+  location.reload();
 }
