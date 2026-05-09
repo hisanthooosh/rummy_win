@@ -1,0 +1,261 @@
+let players = [];
+let totals = {};
+let eliminated = [];
+let round = 1;
+const API_URL =
+    "https://script.google.com/macros/s/AKfycbyItkPt5ZJgl6eOzzDqwSVQszWB-qWEUOEb_EiSZA3bGYLwVbpV6NHsp_7CH4x79kWs/exec";
+function createPlayers() {
+
+    const count =
+        Number(
+            document.getElementById("playerCount").value
+        );
+
+    for (let i = 0; i < count; i++) {
+
+        const name =
+            prompt(`Enter Player ${i + 1} Name`);
+
+        players.push(name);
+
+        totals[name] = 0;
+    }
+
+    createInputs();
+
+    updateLeaderboard();
+}
+
+function createInputs() {
+
+    let html = "";
+
+    players.forEach(player => {
+
+        if (!eliminated.includes(player)) {
+
+            html += `
+        <input
+          type="number"
+          id="${player}"
+          placeholder="${player} Score"
+        >
+      `;
+        }
+    });
+
+    document.getElementById("scoreInputs")
+        .innerHTML = html;
+}
+
+function submitRound() {
+
+    const target =
+        Number(
+            document.getElementById("targetScore").value
+        );
+
+    let eliminatedPlayers = [];
+
+    players.forEach(player => {
+
+        if (!eliminated.includes(player)) {
+
+            const score =
+                Number(
+                    document.getElementById(player).value
+                );
+
+            totals[player] += score;
+            let status = "Playing";
+
+            if (totals[player] >= target) {
+
+                status = "Eliminated";
+            }
+
+            saveToSheet(
+                player,
+                score,
+                totals[player],
+                status
+            );
+
+            if (totals[player] >= target) {
+
+                eliminated.push(player);
+
+                eliminatedPlayers.push(player);
+            }
+        }
+    });
+
+    if (eliminatedPlayers.length > 0) {
+
+        showEliminationMessage(eliminatedPlayers);
+    }
+
+    round++;
+
+    document.getElementById("roundNumber")
+        .innerText = round;
+
+    updateLeaderboard();
+
+    createInputs();
+
+    checkWinner();
+}
+
+function updateLeaderboard() {
+
+    const target =
+        Number(
+            document.getElementById("targetScore").value
+        );
+
+    let html = "<h2>🏆 Leaderboard</h2>";
+
+    players.forEach(player => {
+
+        let cardClass = "player-card";
+
+        let statusText = "Playing";
+
+        let remaining =
+            target - totals[player];
+
+        if (eliminated.includes(player)) {
+
+            cardClass += " eliminated";
+
+            statusText = "Eliminated ❌";
+
+            remaining = 0;
+        }
+
+        html += `
+      <div class="${cardClass}">
+
+        <div class="player-top">
+
+          <div class="player-name">
+            ${player}
+          </div>
+
+          <div class="total-score">
+            ${totals[player]}
+          </div>
+
+        </div>
+
+        <div class="status">
+          Status: ${statusText}
+        </div>
+
+        <div class="remaining">
+          ${remaining > 0 ?
+                remaining + " points left to elimination"
+                :
+                ""
+            }
+        </div>
+
+      </div>
+    `;
+    });
+
+    document.getElementById("leaderboard")
+        .innerHTML = html;
+}
+
+function showEliminationMessage(players) {
+
+    document.getElementById("message")
+        .innerHTML = `
+      <div class="message-box eliminate-message">
+        ❌ Eliminated:
+        ${players.join(", ")}
+      </div>
+    `;
+}
+
+function checkWinner() {
+
+    const activePlayers =
+        players.filter(
+            p => !eliminated.includes(p)
+        );
+
+    if (activePlayers.length === 1) {
+
+        document.getElementById("message")
+            .innerHTML = `
+        <div class="message-box winner-message">
+          🎉 ${activePlayers[0]} Wins The Game!
+        </div>
+      `;
+
+        updateWinnerCard(activePlayers[0]);
+    }
+}
+
+function updateWinnerCard(winner) {
+
+    const cards =
+        document.querySelectorAll(".player-card");
+
+    cards.forEach(card => {
+
+        if (
+            card.innerText.includes(winner)
+        ) {
+
+            card.classList.add("winner");
+        }
+    });
+}
+
+function saveToSheet(
+
+    player,
+    score,
+    total,
+    status
+
+) {
+
+    fetch(API_URL, {
+
+        method: "POST",
+
+        body: JSON.stringify({
+
+            gameId: Date.now(),
+
+            player: player,
+
+            round: round,
+
+            score: score,
+
+            total: total,
+
+            status: status
+
+        })
+
+    })
+        .then(res => res.json())
+        .then(data => {
+
+            console.log("Saved", data);
+
+        })
+        .catch(err => {
+
+            console.log(err);
+
+        });
+
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Rummy Score App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🎮 Rummy Score Tracker</h1>
+
+    <div class="top-box">
+
+      <input
+        type="number"
+        id="playerCount"
+        placeholder="Enter Number of Players"
+      >
+
+      <input
+        type="number"
+        id="targetScore"
+        placeholder="Enter Target Score"
+      >
+
+      <button onclick="createPlayers()">
+        Start Game
+      </button>
+
+    </div>
+
+    <div class="round-box">
+      Round: <span id="roundNumber">1</span>
+    </div>
+
+    <div id="scoreInputs"></div>
+
+    <button onclick="submitRound()">
+      Submit Round
+    </button>
+
+    <div id="message"></div>
+
+    <div id="leaderboard"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
