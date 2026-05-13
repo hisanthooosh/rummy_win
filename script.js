@@ -321,6 +321,7 @@ function saveGame() {
         eliminated: eliminated,
 
         round: round,
+        roundScores: roundScores,
 
         target:
             document.getElementById(
@@ -358,6 +359,7 @@ function loadGame() {
         eliminated = data.eliminated;
 
         round = data.round;
+        roundScores = data.roundScores;
 
         document.getElementById(
             "targetScore"
