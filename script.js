@@ -187,14 +187,13 @@ function updateLeaderboard() {
    </div>
 
   ${(roundScores[player] || [])
-      .map((score, i) => `
-         <div class="round-item">
-            Round ${i + 1}
-            <span>${score}</span>
-         </div>
-      `)
-      .join("")
-   }
+   .map(score => `
+      <div class="score-box">
+         ${score}
+      </div>
+   `)
+   .join("")
+}
 
 </div>
         <div class="remaining">

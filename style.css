@@ -328,3 +328,24 @@ button:hover{
   color:#22c55e;
   font-weight:bold;
 }
+
+.round-history{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+.score-box{
+  min-width:45px;
+  height:45px;
+  background:#0f172a;
+  border:2px solid #334155;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:#22c55e;
+  font-size:16px;
+}
