@@ -1,5 +1,6 @@
 let players = [];
 let totals = {};
+let roundScores = {};
 let eliminated = [];
 let round = 1;
 let gameId = Date.now();
@@ -24,6 +25,7 @@ function createPlayers() {
         players.push(name);
 
         totals[name] = 0;
+        roundScores[name] = [];
     }
 
     createInputs();
@@ -88,6 +90,7 @@ function submitRound() {
                 return;
             }
             totals[player] += score;
+            roundScores[player].push(score);
             let status = "Playing";
 
             if (totals[player] >= target) {
@@ -137,8 +140,10 @@ function updateLeaderboard() {
         );
 
     let html = "<h2>🏆 Leaderboard</h2>";
+    players.sort((a, b) => totals[a] - totals[b]);
+    const medals = ["🥇", "🥈", "🥉"];
 
-    players.forEach(player => {
+    players.forEach((player, index) => {
 
         let cardClass = "player-card";
 
@@ -162,8 +167,8 @@ function updateLeaderboard() {
         <div class="player-top">
 
           <div class="player-name">
-            ${player}
-          </div>
+   ${medals[index] || "🏅"} ${player}
+</div>
 
           <div class="total-score">
             ${totals[player]}
@@ -174,7 +179,10 @@ function updateLeaderboard() {
         <div class="status">
           Status: ${statusText}
         </div>
-
+<div class="round-history">
+   🎯 Round Scores:
+   ${roundScores[player].join(", ")}
+</div>
         <div class="remaining">
           ${remaining > 0 ?
                 remaining + " points left to elimination"
@@ -302,78 +310,78 @@ function updateStats() {
     ).innerText = round;
 }
 
-function saveGame(){
+function saveGame() {
 
-  const gameData = {
+    const gameData = {
 
-    players: players,
+        players: players,
 
-    totals: totals,
+        totals: totals,
 
-    eliminated: eliminated,
+        eliminated: eliminated,
 
-    round: round,
+        round: round,
 
-    target:
-      document.getElementById(
-        "targetScore"
-      ).value
+        target:
+            document.getElementById(
+                "targetScore"
+            ).value
 
-  };
+    };
 
-  localStorage.setItem(
+    localStorage.setItem(
 
-    "rummyGame",
+        "rummyGame",
 
-    JSON.stringify(gameData)
+        JSON.stringify(gameData)
 
-  );
+    );
 }
 
-function loadGame(){
+function loadGame() {
 
-  const savedGame =
+    const savedGame =
 
-    localStorage.getItem(
-      "rummyGame"
-    );
+        localStorage.getItem(
+            "rummyGame"
+        );
 
-  if(savedGame){
+    if (savedGame) {
 
-    const data =
-      JSON.parse(savedGame);
+        const data =
+            JSON.parse(savedGame);
 
-    players = data.players;
+        players = data.players;
 
-    totals = data.totals;
+        totals = data.totals;
 
-    eliminated = data.eliminated;
+        eliminated = data.eliminated;
 
-    round = data.round;
+        round = data.round;
 
-    document.getElementById(
-      "targetScore"
-    ).value = data.target;
+        document.getElementById(
+            "targetScore"
+        ).value = data.target;
 
-    document.getElementById(
-      "roundNumber"
-    ).innerText = round;
+        document.getElementById(
+            "roundNumber"
+        ).innerText = round;
 
-    createInputs();
+        createInputs();
 
-    updateLeaderboard();
+        updateLeaderboard();
 
-    updateStats();
-  }
+        updateStats();
+    }
 }
 
 loadGame();
 
-function resetGame(){
+function resetGame() {
 
-  localStorage.removeItem(
-    "rummyGame"
-  );
+    localStorage.removeItem(
+        "rummyGame"
+    );
 
-  location.reload();
+    location.reload();
 }
