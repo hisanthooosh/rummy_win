@@ -13,6 +13,7 @@ function createPlayers() {
             document.getElementById("playerCount").value
         );
     players = [];
+    roundScores = {};
     totals = {};
     eliminated = [];
     round = 1;
@@ -180,8 +181,21 @@ function updateLeaderboard() {
           Status: ${statusText}
         </div>
 <div class="round-history">
-   🎯 Round Scores:
-   ${roundScores[player].join(", ")}
+
+   <div class="round-title">
+      🎯 Round Scores
+   </div>
+
+  ${(roundScores[player] || [])
+      .map((score, i) => `
+         <div class="round-item">
+            Round ${i + 1}
+            <span>${score}</span>
+         </div>
+      `)
+      .join("")
+   }
+
 </div>
         <div class="remaining">
           ${remaining > 0 ?
@@ -359,7 +373,7 @@ function loadGame() {
         eliminated = data.eliminated;
 
         round = data.round;
-        roundScores = data.roundScores;
+        roundScores = data.roundScores || {};
 
         document.getElementById(
             "targetScore"

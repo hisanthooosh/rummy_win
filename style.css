@@ -301,3 +301,30 @@ button:hover{
   color:#93c5fd;
   line-height:1.5;
 }
+
+.round-history{
+  margin-top:15px;
+  background:#0f172a;
+  padding:12px;
+  border-radius:12px;
+}
+
+.round-title{
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:10px;
+  color:#38bdf8;
+}
+
+.round-item{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid #334155;
+  font-size:14px;
+}
+
+.round-item span{
+  color:#22c55e;
+  font-weight:bold;
+}
